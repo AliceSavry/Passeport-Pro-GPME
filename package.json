@@ -1,7 +1,7 @@
 {
   "name": "passeport-grcf",
   "productName": "Passeport GRCF",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Passeport professionnel BTS GPME — GRCF, sans macros et hors connexion.",
   "author": "Alice Savry",
   "private": true,

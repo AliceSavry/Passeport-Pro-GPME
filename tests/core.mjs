@@ -25,3 +25,11 @@ fs.writeFileSync('work/test-result.txt','Passed: GRCF 6 activities / 29 tasks; 4
 console.log(fs.readFileSync('work/test-result.txt','utf8'));
 
 run("state.profile.Enseignant1='Formateur Alpha';state.profile.Enseignant2='Formatrice Beta';");assert(run("synopticValues().values.A4.includes('Formateur Alpha')"));assert(run("synopticValues().values.A4.includes('Formatrice Beta')"));assert(!run("synopticTable().includes('Activité_')"));
+
+// The packaged renderer must match the browser's normalized script bytes.
+const {createHash}=await import('node:crypto');
+const desktopHtml=fs.readFileSync('desktop/index.html','utf8').replace(/\r\n?/g,'\n');
+const embeddedScripts=[...desktopHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+assert.equal(embeddedScripts.length,1);
+const expectedHash=createHash('sha256').update(embeddedScripts[0][1]).digest('base64');
+assert(desktopHtml.includes("script-src 'sha256-"+expectedHash+"'"),'The desktop security policy must allow its own script');
