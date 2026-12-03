@@ -1,5 +1,7 @@
 Passeport professionnel BTS GPME, périmètre GRCF, sans macros.
 
+La version 1.1.1 corrige la signature des applications Mac Apple Silicon et Intel. Les applications sont vérifiées avant publication. Elles ne sont pas notarisées par Apple.
+
 - Version web et HTML autonome conservées.
 - Fiches d’analyse exportables en Word et directement en PDF.
 - Tableau synoptique Excel et impression PDF ; noms des formateurs reportés et libellés sans underscores.

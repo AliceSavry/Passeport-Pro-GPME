@@ -1,7 +1,7 @@
 {
   "name": "passeport-grcf",
   "productName": "Passeport GRCF",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Passeport professionnel BTS GPME — GRCF, sans macros et hors connexion.",
   "author": "Alice Savry",
   "private": true,
@@ -34,10 +34,13 @@
           ]
         }
       ],
-      "identity": null,
+      "identity": "-",
       "category": "public.app-category.education",
       "icon": "desktop/assets/icon.icns",
-      "artifactName": "Passeport-GRCF-Mac-${arch}.${ext}"
+      "artifactName": "Passeport-GRCF-Mac-${arch}.${ext}",
+      "hardenedRuntime": false,
+      "notarize": false,
+      "strictVerify": true
     },
     "win": {
       "target": [
